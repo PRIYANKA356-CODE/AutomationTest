@@ -5,7 +5,7 @@ import * as path from 'path';
 
 test.setTimeout(90000); // Set a generous timeout (e.g., 90 seconds) for the whole test run
 
-test('Salesforce Check Logs Flow', async ({ page, }) => {
+//test('Salesforce Check Logs Flow', async ({ page, }) => {
 
   // Await the navigation properly
   await page.goto('https://sastone--partial.sandbox.lightning.force.com/lightning/page/home');

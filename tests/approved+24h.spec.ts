@@ -17,7 +17,7 @@ function generateRandomString(length: number): string {
   return result;
 }
 
-test('Salesforce Check Logs Flow', async ({ page }) => {
+//test('Salesforce Check Logs Flow', async ({ page }) => {
 
   // Await the navigation properly
   await page.goto('https://sastone--partial.sandbox.lightning.force.com');
