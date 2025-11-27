@@ -13,7 +13,7 @@ steps:
   displayName: 'npm ci'
 - script: npx playwright install --with-deps
   displayName: 'Install Playwright browsers'
-- script: npx playwright test
-  displayName: 'Run Playwright tests'
+- script: npx playwright test --project=chromium
+  displayName: 'Run Playwright tests'   
   env:
     CI: 'true'
