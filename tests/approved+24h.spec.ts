@@ -125,5 +125,4 @@ function generateRandomString(length: number): string {
   await page1.getByText('Next', { exact: true }).click();
  await page1.getByLabel('*Approve Comment').fill('complete approve for the robot');
  await page1.getByText('Next', { exact: true }).click();
-await page1.getByText('Next', { exact: true }).click();
 });
