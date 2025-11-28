@@ -2,12 +2,12 @@ trigger:
 - main
 
 pool:
-  vmImage: 'ubuntu-latest' # O 'windows-latest' si es necesario
+  vmImage: 'ubuntu-latest' # Estás usando un agente Linux/Ubuntu
 
 steps:
 - task: UseNode@1
   inputs:
-    version: '24' 
+    version: '20'
   displayName: 'Install Node.js'
 
 - script: npm ci
@@ -16,7 +16,12 @@ steps:
 - script: npx playwright install --with-deps
   displayName: 'Install Playwright browsers'
 
-- script: npx playwright test e2e/test-1.spec.ts  
+# --- AQUI SE AÑADE EL PASO DE DEPURACION ---
+- script: find . -name "test-1.spec.ts"
+  displayName: 'Verify file existence and path'
+# ------------------------------------------
+
+- script: npx playwright test e2e/test-1.spec.ts
   displayName: 'Run only the login test'
   env:
     CI: 'true'
