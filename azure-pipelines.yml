@@ -16,7 +16,7 @@ steps:
 - script: npx playwright install --with-deps
   displayName: 'Install Playwright browsers'
 
-- script: npx playwright test e2e/test-1spec.ts  
+- script: npx playwright test e2e/test-1.spec.ts  
   displayName: 'Run only the login test'
   env:
     CI: 'true'
