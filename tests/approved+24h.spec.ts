@@ -17,7 +17,7 @@ function generateRandomString(length: number): string {
   return result;
 }
 
-//test('Salesforce Check Logs Flow', async ({ page }) => {
+test('Salesforce Check Logs Flow', async ({ page }) => {
 
   // Await the navigation properly
   await page.goto('https://sastone--partial.sandbox.lightning.force.com');
@@ -54,7 +54,11 @@ function generateRandomString(length: number): string {
   await page.getByRole('button', { name: 'Next' }).first().click();
   
   // ---------------- File Upload Section ----------------
-  const directoryPath = 'C:\\Users\\miguel.benitez\\data checklog pdf';
+ // const directoryPath = 'C:\\Users\\miguel.benitez\\data checklog pdf';
+// realtive path  for run the tesi from the pipeline
+    const relativePathToFolder = 'TestData/data checklog pdf';
+    const uploadDir = path.join(process.cwd(), relativePathToFolder);
+    const filePath = path.join(uploadDir, 'reporte.pdf'); 
 
   try {
       const files = fs.readdirSync(directoryPath);
