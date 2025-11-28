@@ -58,16 +58,17 @@ test('Salesforce Check Logs Flow', async ({ page }) => {
 // realtive path  for run the tesi from the pipeline
     const relativePathToFolder = 'TestData/data checklog pdf';
     const uploadDir = path.join(process.cwd(), relativePathToFolder);
-    const filePath = path.join(uploadDir, 'reporte.pdf'); 
+    
 
   try {
-      const files = fs.readdirSync(directoryPath);
-      const fileNames = files.filter(file => fs.statSync(path.join(directoryPath, file)).isFile());
+      const files = fs.readdirSync(uploadDir);
+      const fileNames = files.filter(file => fs.statSync(path.join(uploadDir, file)).isFile());
+
 
       if (fileNames.length === 0) {
-          throw new Error(`No files were found in the directory: ${directoryPath}`);
+          throw new Error(`No files were found in the directory: ${uploadDir}`);
       } 
-      const absoluteFilePath = path.join(directoryPath, fileNames[0]); // Select only the first file
+      const absoluteFilePath = path.join(uploadDir, fileNames[0]); // Select only the first file
       
       await page.getByText('Upload Files').click();
       const fileInput = page.locator('input[name="fileUploader"]');
