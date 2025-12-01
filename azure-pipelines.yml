@@ -21,3 +21,12 @@ steps:
   displayName: 'Run all tests in e2e folder'
   env:
     CI: 'true'
+
+    # ... pasos anteriores ...
+
+- script: find . -type f -name "*.spec.ts"
+  displayName: 'Verify file existence and exact path'
+
+- script: npx playwright test e2e
+  displayName: 'Run all tests in e2e folder'
+  # ...
