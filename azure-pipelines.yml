@@ -2,7 +2,7 @@ trigger:
 - main
 
 pool:
-  vmImage: 'ubuntu-latest' # Estás usando un agente Linux/Ubuntu
+  vmImage: 'ubuntu-latest'
 
 steps:
 - task: UseNode@1
@@ -17,7 +17,7 @@ steps:
   displayName: 'Install Playwright browsers (Chromium only)'
 
 
-- script: npx playwright test e2e/Approved.spec.ts
-  displayName: 'Run only the Approved test'
+- script: npx playwright test e2e
+  displayName: 'Run all tests in e2e folder'
   env:
     CI: 'true'
