@@ -13,15 +13,11 @@ steps:
 - script: npm ci
   displayName: 'Install dependencies'
 
-- script: npx playwright install --with-deps
-  displayName: 'Install Playwright browsers'
+- script: npx playwright install chromium --with-deps
+  displayName: 'Install Playwright browsers (Chromium only)'
 
-# --- AQUI SE AÑADE EL PASO DE DEPURACION ---
-- script: find . -name "test-1.spec.ts"
-  displayName: 'Verify file existence and path'
-# ------------------------------------------
 
-- script: npx playwright test e2e/test-1.spec.ts
-  displayName: 'Run only the login test'
+- script: npx playwright test e2e/Approved.spec.ts
+  displayName: 'Run only the Approved test'
   env:
     CI: 'true'
