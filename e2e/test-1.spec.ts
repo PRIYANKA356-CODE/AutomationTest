@@ -71,7 +71,15 @@ test('Salesforce Check Logs Flow', async ({ page }) => {
       } 
       const absoluteFilePath = path.join(uploadDir, fileNames[0]); // Select only the first file
       
-      await page.getByText('Upload Files').click();
+      await page.getByRole('button', { name: 'Next' }).nth(1).click();
+
+      const uploadButton = page.getByTestId('upload-files-button');
+
+      await expect(uploadButton).toBeVisible({ timeout: 10000 });
+
+
+      await uploadButton.click();
+
       const fileInput = page.locator('input[name="fileUploader"]');
       
       await fileInput.setInputFiles(absoluteFilePath);
