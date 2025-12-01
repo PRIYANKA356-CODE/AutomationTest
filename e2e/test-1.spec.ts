@@ -31,8 +31,9 @@ test('Salesforce Check Logs Flow', async ({ page }) => {
   await page.waitForURL('https://sastone--partial.sandbox.lightning.force.com/lightning/page/home');
 
   // Navigate to Check Logs
-
-  await page.getByRole('button', { name: 'More' }).first().click();
+  const moreButton = page.getByRole('button', { name: 'More' }).first();
+  await moreButton.scrollIntoViewIfNeeded();
+  await moreButton.click();
   await page.getByRole('menuitem', { name: 'Check Logs' }).dblclick();
   // Fill out the form details
   await expect(page.getByRole('combobox', { name: 'Representative' })).toBeEnabled({ timeout: 15000 }); 
